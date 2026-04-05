@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { usePostAuthLogin } from '@repo/api-client';
+import axios from 'axios';
 import { useState } from 'react';
 
 const loginSchema = z.object({
@@ -20,7 +20,6 @@ type LoginForm = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const { mutateAsync: login } = usePostAuthLogin();
 
   const {
     register,
@@ -33,7 +32,11 @@ export default function LoginPage() {
   const onSubmit = async (data: LoginForm) => {
     setIsLoading(true);
     try {
-      await login({ data });
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
+        data,
+        { withCredentials: true }
+      );
       router.push('/companies');
     } catch {
       toast.error('ログインに失敗しました');
