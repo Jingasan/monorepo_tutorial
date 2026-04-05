@@ -1,0 +1,6 @@
+packages:
+  - 'apps/*'
+  - 'packages/backend/*'
+  - 'packages/frontend/*'
+  - 'packages/isomorphic/*'
+  - 'infra/*'

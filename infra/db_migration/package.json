@@ -1,0 +1,20 @@
+{
+  "name": "db-migration",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "db:migrate": "kysely migrate:latest",
+    "db:codegen": "kysely-codegen --dialect sqlite --url file:./dev.db --out-file ../../packages/backend/db/src/types.ts --camel-case"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "kysely": "^0.27.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "kysely-ctl": "^0.10.0",
+    "kysely-codegen": "^0.17.0",
+    "typescript": "^5.5.0"
+  }
+}
