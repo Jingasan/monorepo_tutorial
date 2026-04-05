@@ -254,12 +254,20 @@ pnpm run dev   # frontend (localhost:3000) + backend (localhost:3001) 同時起�
 ```
 apps/
   frontend/src/features/
-    company/          ← 企業一覧・フォームコンポーネント
-    department/       ← 部門一覧・フォームコンポーネント
+    company/
+      AddForm/        ← 企業追加フォーム
+      UpdateForm/     ← 企業更新フォーム
+      List/           ← 企業一覧テーブル
+    department/
+      AddForm/        ← 部門追加フォーム
+      UpdateForm/     ← 部門更新フォーム
+      List/           ← 部門一覧テーブル
     member/
       AddForm/        ← 従業員追加フォーム
       UpdateForm/     ← 従業員更新フォーム
       List/           ← 従業員一覧テーブル
+    shared/
+      DeleteDialog/   ← 削除確認ダイアログ（全機能共通）
 
   backend/src/
     routes/           ← Hono ルート定義（company / department / member / auth）
