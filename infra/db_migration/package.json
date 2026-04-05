@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "db:migrate": "kysely migrate:latest",
-    "db:codegen": "kysely-codegen --dialect sqlite --url file:./dev.db --out-file ../../packages/backend/db/src/types.ts --camel-case"
+    "db:codegen": "sh -c 'kysely-codegen --dialect sqlite --url $(pwd)/dev.db --out-file ../../packages/backend/db/src/types.ts --camel-case'"
   },
   "dependencies": {
     "better-sqlite3": "^11.0.0",
