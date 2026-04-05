@@ -102,8 +102,8 @@ apps/frontend/                   ← Next.js（生成フックを利用）
 |---|---|---|
 | GET | /companies | 一覧取得（?page=1&limit=20） |
 | POST | /companies | 追加 |
-| PUT | /companies/:id | 更新 |
-| DELETE | /companies/:id | 削除（部門が存在する場合は400エラー） |
+| POST | /companies/:id | 更新 |
+| POST | /companies/:id/delete | 削除（部門が存在する場合は400エラー） |
 
 ### 部門 (department)
 
@@ -111,8 +111,8 @@ apps/frontend/                   ← Next.js（生成フックを利用）
 |---|---|---|
 | GET | /departments | 一覧取得（?page=1&limit=20） |
 | POST | /departments | 追加 |
-| PUT | /departments/:id | 更新 |
-| DELETE | /departments/:id | 削除（従業員が存在する場合は400エラー） |
+| POST | /departments/:id | 更新 |
+| POST | /departments/:id/delete | 削除（従業員が存在する場合は400エラー） |
 
 ### 従業員 (member)
 
@@ -120,8 +120,8 @@ apps/frontend/                   ← Next.js（生成フックを利用）
 |---|---|---|
 | GET | /members | 一覧取得（?page=1&limit=20） |
 | POST | /members | 追加 |
-| PUT | /members/:id | 更新 |
-| DELETE | /members/:id | 削除 |
+| POST | /members/:id | 更新 |
+| POST | /members/:id/delete | 削除 |
 
 ### ページネーションレスポンス形式
 
