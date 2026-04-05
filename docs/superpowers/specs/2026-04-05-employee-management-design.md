@@ -258,16 +258,17 @@ apps/
       AddForm/        ← 企業追加フォーム
       UpdateForm/     ← 企業更新フォーム
       List/           ← 企業一覧テーブル
+      DeleteDialog/   ← 企業削除確認ダイアログ
     department/
       AddForm/        ← 部門追加フォーム
       UpdateForm/     ← 部門更新フォーム
       List/           ← 部門一覧テーブル
+      DeleteDialog/   ← 部門削除確認ダイアログ
     member/
       AddForm/        ← 従業員追加フォーム
       UpdateForm/     ← 従業員更新フォーム
       List/           ← 従業員一覧テーブル
-    shared/
-      DeleteDialog/   ← 削除確認ダイアログ（全機能共通）
+      DeleteDialog/   ← 従業員削除確認ダイアログ
 
   backend/src/
     routes/           ← Hono ルート定義（company / department / member / auth）
