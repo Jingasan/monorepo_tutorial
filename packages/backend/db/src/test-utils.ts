@@ -3,7 +3,8 @@ import { Kysely, SqliteDialect } from 'kysely';
 import type { DB } from './types.js';
 
 export async function createTestDb(): Promise<Kysely<DB>> {
-  const db = new Kysely<DB>({
+  // スキーマ作成時は Kysely<any> を使用（col コールバックの型推論のため）
+  const db = new Kysely<any>({
     dialect: new SqliteDialect({
       database: new Database(':memory:'),
     }),
@@ -41,5 +42,5 @@ export async function createTestDb(): Promise<Kysely<DB>> {
     .addColumn('updated_at', 'timestamp', (col) => col.notNull().defaultTo('CURRENT_TIMESTAMP'))
     .execute();
 
-  return db;
+  return db as unknown as Kysely<DB>;
 }
