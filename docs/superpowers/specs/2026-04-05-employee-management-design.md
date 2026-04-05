@@ -213,20 +213,36 @@ REST に従わず、すべての操作を POST + JSON リクエストボディ�
 
 ### Turborepo タスク構成
 
-| タスク | 内容 |
-|---|---|
-| `dev` | frontend + backend を並行起動 |
-| `build` | frontend + backend をビルド |
-| `test` | DB パッケージの Vitest を実行 |
-| `generate` | OpenAPI生成 → Orvalクライアント生成 → kysely-codegen 実行 |
-| `lint` | Biome で全パッケージを lint |
+| タスク | パッケージ | 内容 |
+|---|---|---|
+| `db:migrate` | `infra/db_migration` | DBマイグレーションを実行（SQLiteファイルにスキーマ適用） |
+| `db:codegen` | `infra/db_migration` | kysely-codegen でDBスキーマから型定義ファイルを生成（`packages/backend/db/src/types.ts`） |
+| `openapi:generate` | `packages/isomorphic/openapi` | zod-to-openapi で Zod スキーマから `openapi.yaml` を生成 |
+| `api-client:generate` | `packages/frontend/api-client` | Orval で `openapi.yaml` から React Query hooks を生成 |
+| `generate` | ルート | 上記4コマンドを順番に実行するショートカット |
+| `dev` | ルート | frontend + backend を並行起動 |
+| `build` | ルート | frontend + backend をビルド |
+| `test` | ルート | DB パッケージの Vitest を実行 |
+| `lint` | ルート | Biome で全パッケージを lint |
+
+**`generate` の実行順序:**
+```
+db:migrate → db:codegen → openapi:generate → api-client:generate
+```
+マイグレーションでDBスキーマを確定させてから型生成を行うため、この順序を守る。
 
 ### 開発時の起動手順
 
 ```bash
 pnpm install
-pnpm run generate   # 型・クライアント生成（初回および変更時）
-pnpm run dev        # frontend (localhost:3000) + backend (localhost:3001) 同時起動
+pnpm run db:migrate         # DBマイグレーション実行
+pnpm run db:codegen         # DB型定義生成（types.ts）
+pnpm run openapi:generate   # OpenAPI YAML 生成
+pnpm run api-client:generate # APIクライアント生成（React Query hooks）
+# または上記4つをまとめて:
+pnpm run generate
+
+pnpm run dev   # frontend (localhost:3000) + backend (localhost:3001) 同時起動
 ```
 
 ---
