@@ -30,7 +30,7 @@ export async function listCompanies(db: Kysely<DB>, options: ListOptions) {
     db
       .selectFrom('company')
       .selectAll()
-      .orderBy('created_at', 'asc')
+      .orderBy('createdAt', 'asc')
       .limit(limit)
       .offset(offset)
       .execute(),
@@ -58,8 +58,8 @@ export async function createCompany(db: Kysely<DB>, options: CreateOptions) {
       id: uuidv7(),
       name: options.name,
       note: options.note,
-      created_at: now,
-      updated_at: now,
+      createdAt: now,
+      updatedAt: now,
     })
     .execute();
 }
@@ -70,7 +70,7 @@ export async function updateCompany(db: Kysely<DB>, options: UpdateOptions) {
     .set({
       name: options.name,
       note: options.note ?? null,
-      updated_at: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     })
     .where('id', '=', options.id)
     .execute();

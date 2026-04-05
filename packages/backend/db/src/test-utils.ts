@@ -1,5 +1,5 @@
 import Database from 'better-sqlite3';
-import { Kysely, SqliteDialect } from 'kysely';
+import { CamelCasePlugin, Kysely, SqliteDialect } from 'kysely';
 import type { DB } from './types.js';
 
 export async function createTestDb(): Promise<Kysely<DB>> {
@@ -8,6 +8,7 @@ export async function createTestDb(): Promise<Kysely<DB>> {
     dialect: new SqliteDialect({
       database: new Database(':memory:'),
     }),
+    plugins: [new CamelCasePlugin()],
   });
 
   // マイグレーションをインライン実行（infra/db_migration から独立させるため）
