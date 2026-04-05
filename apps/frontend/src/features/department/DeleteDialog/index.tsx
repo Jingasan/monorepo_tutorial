@@ -1,7 +1,7 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
-import { usePostDepartmentsDelete } from '@repo/api-client';
-import type { Department } from '@repo/api-client';
+import { usePostDepartmentsDelete } from '@repo/api_client';
+import type { Department } from '@repo/api_client';
 import { toast } from 'sonner';
 import {
   AlertDialog,

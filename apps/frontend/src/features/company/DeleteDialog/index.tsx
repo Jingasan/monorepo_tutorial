@@ -1,7 +1,7 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
-import { usePostCompaniesDelete } from '@repo/api-client';
-import type { Company } from '@repo/api-client';
+import { usePostCompaniesDelete } from '@repo/api_client';
+import type { Company } from '@repo/api_client';
 import { toast } from 'sonner';
 import {
   AlertDialog,

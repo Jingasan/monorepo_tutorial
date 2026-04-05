@@ -5,7 +5,7 @@
     "db:migrate": "pnpm --filter db-migration run db:migrate",
     "db:codegen": "pnpm --filter db-migration run db:codegen",
     "openapi:generate": "pnpm --filter @repo/openapi run openapi:generate",
-    "api-client:generate": "pnpm --filter @repo/api-client run api-client:generate",
+    "api-client:generate": "pnpm --filter @repo/api_client run api-client:generate",
     "generate": "pnpm run db:migrate && pnpm run db:codegen && pnpm run openapi:generate && pnpm run api-client:generate",
     "dev": "turbo run dev",
     "build": "turbo run build",

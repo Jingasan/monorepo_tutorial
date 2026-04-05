@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import type { Company } from '@repo/api-client';
+import type { Company } from '@repo/api_client';
 import { Button } from '@/components/ui/button';
 import { CompanyList } from '@/features/company/List';
 import { CompanyAddForm } from '@/features/company/AddForm';

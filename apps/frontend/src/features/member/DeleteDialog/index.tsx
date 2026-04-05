@@ -1,7 +1,7 @@
 'use client';
 import { useQueryClient } from '@tanstack/react-query';
-import { usePostMembersDelete } from '@repo/api-client';
-import type { Member } from '@repo/api-client';
+import { usePostMembersDelete } from '@repo/api_client';
+import type { Member } from '@repo/api_client';
 import { toast } from 'sonner';
 import {
   AlertDialog,

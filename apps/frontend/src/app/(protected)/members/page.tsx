@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import type { Member } from '@repo/api-client';
+import type { Member } from '@repo/api_client';
 import { Button } from '@/components/ui/button';
 import { MemberList } from '@/features/member/List';
 import { MemberAddForm } from '@/features/member/AddForm';

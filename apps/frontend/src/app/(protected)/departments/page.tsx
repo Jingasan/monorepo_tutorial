@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import type { Department } from '@repo/api-client';
+import type { Department } from '@repo/api_client';
 import { Button } from '@/components/ui/button';
 import { DepartmentList } from '@/features/department/List';
 import { DepartmentAddForm } from '@/features/department/AddForm';

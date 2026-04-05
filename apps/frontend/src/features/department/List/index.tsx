@@ -1,7 +1,7 @@
 'use client';
 import { useQuery } from '@tanstack/react-query';
-import { postDepartmentsList, postCompaniesList } from '@repo/api-client';
-import type { Department } from '@repo/api-client';
+import { postDepartmentsList, postCompaniesList } from '@repo/api_client';
+import type { Department } from '@repo/api_client';
 import {
   Table,
   TableBody,
