@@ -6,3 +6,9 @@ export {
   updateCompany,
   deleteCompany,
 } from './company.js';
+export {
+  listDepartments,
+  createDepartment,
+  updateDepartment,
+  deleteDepartment,
+} from './department.js';
