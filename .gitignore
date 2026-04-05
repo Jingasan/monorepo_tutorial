@@ -1,1 +1,4 @@
 .worktrees/
+
+# Database
+infra/db_migration/dev.db
