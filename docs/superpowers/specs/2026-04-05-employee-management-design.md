@@ -87,44 +87,47 @@ apps/frontend/                   ← Next.js（生成フックを利用）
 
 ベースURL: `http://localhost:3001`
 
+REST に従わず、すべての操作を POST + JSON リクエストボディで統一する（RPC スタイル）。クエリパラメータ・URLパラメータは使用しない。
+
 ### 認証（モック）
 
-| メソッド | パス | 説明 |
-|---|---|---|
-| POST | /auth/login | ログイン（固定メール・パスワードで照合、Cookieセット） |
-| POST | /auth/logout | ログアウト（Cookie削除） |
+| メソッド | パス | リクエストボディ | 説明 |
+|---|---|---|---|
+| POST | /auth/login | `{ email, password }` | ログイン（Cookieセット） |
+| POST | /auth/logout | `{}` | ログアウト（Cookie削除） |
 
 認証はモック実装とし、将来の Cognito 移行を見越してミドルウェアとして分離する。ログイン後はセッションCookieでアクセス保護する。モックの認証情報（メールアドレス・パスワード）は `apps/backend/.env` の環境変数（`MOCK_EMAIL`, `MOCK_PASSWORD`）で設定する。
 
 ### 企業 (company)
 
-| メソッド | パス | 説明 |
-|---|---|---|
-| GET | /companies | 一覧取得（?page=1&limit=20） |
-| POST | /companies | 追加 |
-| POST | /companies/:id | 更新 |
-| POST | /companies/:id/delete | 削除（部門が存在する場合は400エラー） |
+| メソッド | パス | リクエストボディ | 説明 |
+|---|---|---|---|
+| POST | /companies/list | `{ page, limit }` | 一覧取得 |
+| POST | /companies/create | `{ name, note }` | 追加 |
+| POST | /companies/update | `{ id, name, note }` | 更新 |
+| POST | /companies/delete | `{ id }` | 削除（部門が存在する場合は400エラー） |
 
 ### 部門 (department)
 
-| メソッド | パス | 説明 |
-|---|---|---|
-| GET | /departments | 一覧取得（?page=1&limit=20） |
-| POST | /departments | 追加 |
-| POST | /departments/:id | 更新 |
-| POST | /departments/:id/delete | 削除（従業員が存在する場合は400エラー） |
+| メソッド | パス | リクエストボディ | 説明 |
+|---|---|---|---|
+| POST | /departments/list | `{ page, limit }` | 一覧取得 |
+| POST | /departments/create | `{ number, name, company_id, note }` | 追加 |
+| POST | /departments/update | `{ id, number, name, company_id, note }` | 更新 |
+| POST | /departments/delete | `{ id }` | 削除（従業員が存在する場合は400エラー） |
 
 ### 従業員 (member)
 
-| メソッド | パス | 説明 |
-|---|---|---|
-| GET | /members | 一覧取得（?page=1&limit=20） |
-| POST | /members | 追加 |
-| POST | /members/:id | 更新 |
-| POST | /members/:id/delete | 削除 |
+| メソッド | パス | リクエストボディ | 説明 |
+|---|---|---|---|
+| POST | /members/list | `{ page, limit }` | 一覧取得 |
+| POST | /members/create | `{ number, name, department_id, note }` | 追加 |
+| POST | /members/update | `{ id, number, name, department_id, note }` | 更新 |
+| POST | /members/delete | `{ id }` | 削除 |
 
-### ページネーションレスポンス形式
+### レスポンス形式
 
+**一覧:**
 ```json
 {
   "data": [...],
@@ -135,6 +138,16 @@ apps/frontend/                   ← Next.js（生成フックを利用）
     "totalPages": 5
   }
 }
+```
+
+**作成・更新・削除:**
+```json
+{ "success": true }
+```
+
+**エラー:**
+```json
+{ "success": false, "message": "エラーメッセージ" }
 ```
 
 ---
