@@ -1,0 +1,952 @@
+openapi: 3.0.0
+info:
+  title: 従業員管理システム API
+  version: 1.0.0
+servers:
+  - url: http://localhost:3001
+components:
+  schemas:
+    Company:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 01900000-0000-7000-0000-000000000001
+        name:
+          type: string
+          example: 株式会社サンプル
+        note:
+          type: string
+          nullable: true
+          example: 備考テキスト
+        createdAt:
+          type: string
+          example: '2024-01-01T00:00:00.000Z'
+        updatedAt:
+          type: string
+          example: '2024-01-01T00:00:00.000Z'
+      required:
+        - id
+        - name
+        - note
+        - createdAt
+        - updatedAt
+    Department:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 01900000-0000-7000-0000-000000000002
+        number:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: 開発部
+        companyId:
+          type: string
+          example: 01900000-0000-7000-0000-000000000001
+        note:
+          type: string
+          nullable: true
+          example: 備考テキスト
+        createdAt:
+          type: string
+          example: '2024-01-01T00:00:00.000Z'
+        updatedAt:
+          type: string
+          example: '2024-01-01T00:00:00.000Z'
+      required:
+        - id
+        - number
+        - name
+        - companyId
+        - note
+        - createdAt
+        - updatedAt
+    Member:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 01900000-0000-7000-0000-000000000003
+        number:
+          type: integer
+          example: 100
+        name:
+          type: string
+          example: 山田太郎
+        departmentId:
+          type: string
+          example: 01900000-0000-7000-0000-000000000002
+        note:
+          type: string
+          nullable: true
+          example: 備考テキスト
+        createdAt:
+          type: string
+          example: '2024-01-01T00:00:00.000Z'
+        updatedAt:
+          type: string
+          example: '2024-01-01T00:00:00.000Z'
+      required:
+        - id
+        - number
+        - name
+        - departmentId
+        - note
+        - createdAt
+        - updatedAt
+  parameters: {}
+paths:
+  /companies/list:
+    post:
+      summary: 企業一覧取得
+      tags:
+        - Company
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                  minimum: 1
+                  default: 1
+                  example: 1
+                limit:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+                  default: 20
+                  example: 20
+      responses:
+        '200':
+          description: 企業一覧
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Company'
+                  pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                        example: 1
+                      limit:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 100
+                      totalPages:
+                        type: integer
+                        example: 5
+                    required:
+                      - page
+                      - limit
+                      - total
+                      - totalPages
+                required:
+                  - data
+                  - pagination
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /companies/create:
+    post:
+      summary: 企業追加
+      tags:
+        - Company
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  example: 株式会社サンプル
+                note:
+                  type: string
+                  nullable: true
+                  example: 備考テキスト
+              required:
+                - name
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: バリデーションエラー
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /companies/update:
+    post:
+      summary: 企業更新
+      tags:
+        - Company
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000001
+                name:
+                  type: string
+                  minLength: 1
+                  example: 株式会社サンプル
+                note:
+                  type: string
+                  nullable: true
+                  example: 備考テキスト
+              required:
+                - id
+                - name
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: バリデーションエラー
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /companies/delete:
+    post:
+      summary: 企業削除
+      tags:
+        - Company
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000001
+              required:
+                - id
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: 削除不可（部門が存在）
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /departments/list:
+    post:
+      summary: 部門一覧取得
+      tags:
+        - Department
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                  minimum: 1
+                  default: 1
+                  example: 1
+                limit:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+                  default: 20
+                  example: 20
+      responses:
+        '200':
+          description: 部門一覧
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Department'
+                  pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                        example: 1
+                      limit:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 100
+                      totalPages:
+                        type: integer
+                        example: 5
+                    required:
+                      - page
+                      - limit
+                      - total
+                      - totalPages
+                required:
+                  - data
+                  - pagination
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /departments/create:
+    post:
+      summary: 部門追加
+      tags:
+        - Department
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: integer
+                  example: 1
+                name:
+                  type: string
+                  minLength: 1
+                  example: 開発部
+                companyId:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000001
+                note:
+                  type: string
+                  nullable: true
+                  example: 備考テキスト
+              required:
+                - number
+                - name
+                - companyId
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: バリデーションエラー
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /departments/update:
+    post:
+      summary: 部門更新
+      tags:
+        - Department
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000002
+                number:
+                  type: integer
+                  example: 1
+                name:
+                  type: string
+                  minLength: 1
+                  example: 開発部
+                companyId:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000001
+                note:
+                  type: string
+                  nullable: true
+                  example: 備考テキスト
+              required:
+                - id
+                - number
+                - name
+                - companyId
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: バリデーションエラー
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /departments/delete:
+    post:
+      summary: 部門削除
+      tags:
+        - Department
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000002
+              required:
+                - id
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: 削除不可（従業員が存在）
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /members/list:
+    post:
+      summary: 従業員一覧取得
+      tags:
+        - Member
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                  minimum: 1
+                  default: 1
+                  example: 1
+                limit:
+                  type: integer
+                  minimum: 1
+                  maximum: 100
+                  default: 20
+                  example: 20
+      responses:
+        '200':
+          description: 従業員一覧
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Member'
+                  pagination:
+                    type: object
+                    properties:
+                      page:
+                        type: integer
+                        example: 1
+                      limit:
+                        type: integer
+                        example: 20
+                      total:
+                        type: integer
+                        example: 100
+                      totalPages:
+                        type: integer
+                        example: 5
+                    required:
+                      - page
+                      - limit
+                      - total
+                      - totalPages
+                required:
+                  - data
+                  - pagination
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /members/create:
+    post:
+      summary: 従業員追加
+      tags:
+        - Member
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: integer
+                  example: 100
+                name:
+                  type: string
+                  minLength: 1
+                  example: 山田太郎
+                departmentId:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000002
+                note:
+                  type: string
+                  nullable: true
+                  example: 備考テキスト
+              required:
+                - number
+                - name
+                - departmentId
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: バリデーションエラー
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /members/update:
+    post:
+      summary: 従業員更新
+      tags:
+        - Member
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000003
+                number:
+                  type: integer
+                  example: 100
+                name:
+                  type: string
+                  minLength: 1
+                  example: 山田太郎
+                departmentId:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000002
+                note:
+                  type: string
+                  nullable: true
+                  example: 備考テキスト
+              required:
+                - id
+                - number
+                - name
+                - departmentId
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: バリデーションエラー
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+  /members/delete:
+    post:
+      summary: 従業員削除
+      tags:
+        - Member
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  example: 01900000-0000-7000-0000-000000000003
+              required:
+                - id
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - true
+                required:
+                  - success
+        '400':
+          description: バリデーションエラー
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
+        '401':
+          description: 未認証
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    enum:
+                      - false
+                  message:
+                    type: string
+                required:
+                  - success
+                  - message
