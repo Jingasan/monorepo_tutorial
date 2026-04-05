@@ -12,3 +12,9 @@ export {
   updateDepartment,
   deleteDepartment,
 } from './department.js';
+export {
+  listMembers,
+  createMember,
+  updateMember,
+  deleteMember,
+} from './member.js';
